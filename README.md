@@ -1,3 +1,12 @@
+# macOS Frontend
+
+This branch contains macOS native frontend.
+
+```sh
+cd ./optimized/mlx/mac/SA3Frontend
+swift run
+```
+
 # Stable Audio 3
 
 **A state-of-the-art open platform for fast, high-quality generated audio and music.**
