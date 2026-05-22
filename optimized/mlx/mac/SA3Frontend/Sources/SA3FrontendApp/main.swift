@@ -28,6 +28,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+private extension NSApplication {
+    func toggleMainWindowFullScreen() {
+        let targetWindow = keyWindow ?? mainWindow ?? windows.first(where: \.isMainAppWindow)
+        targetWindow?.toggleFullScreen(nil)
+    }
+}
+
 private extension NSWindow {
     var isMainAppWindow: Bool {
         styleMask.contains(.titled)
@@ -1641,6 +1648,18 @@ struct SA3FrontendApp: App {
                     GeneratorViewModel.openOutputFolder()
                 }
                 .keyboardShortcut("o", modifiers: [.command, .shift])
+            }
+
+            CommandGroup(after: .windowArrangement) {
+                Button("Toggle Full Screen") {
+                    NSApp.toggleMainWindowFullScreen()
+                }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+
+                Button("Toggle Full Screen") {
+                    NSApp.toggleMainWindowFullScreen()
+                }
+                .keyboardShortcut("f", modifiers: [.command, .control])
             }
 
             CommandMenu("Playback") {
