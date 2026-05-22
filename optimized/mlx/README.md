@@ -114,6 +114,28 @@ uv run python scripts/sa3_mlx.py --prompt "..." --dit medium --decoder same-l
 python scripts/sa3_mlx.py --prompt "..." --dit medium --decoder same-l
 ```
 
+## macOS Frontend
+
+A small native SwiftUI frontend is available in `mac/SA3Frontend/`.
+It wraps the existing `./sa3` CLI, lets you switch between the three
+supported model presets, and always passes the matching DiT/decoder pair:
+
+| preset | `--dit` | `--decoder` |
+|--------|---------|-------------|
+| Small Music | `sm-music` | `same-s` |
+| Small SFX | `sm-sfx` | `same-s` |
+| Medium | `medium` | `same-l` |
+
+Build and open it from this directory with:
+
+```bash
+cd mac/SA3Frontend
+./open-app.sh
+```
+
+If you enter a negative prompt, the frontend passes `--cfg 3.0` and
+`--negative-prompt` so the negative branch is active.
+
 ## Speed & memory
 
 Measured on **M1 8 GB** (the slowest M-chip). Newer chips are faster —

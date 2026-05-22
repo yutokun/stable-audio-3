@@ -10,3 +10,8 @@
 # Python bytecode caches
 __pycache__/
 *.pyc
+
+# macOS / SwiftPM frontend build products
+.DS_Store
+**/.DS_Store
+mac/SA3Frontend/.build/
